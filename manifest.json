@@ -1,0 +1,26 @@
+{
+    "id": "eagle-media-preview-pane",
+    "version": "1.6.1",
+    "platform": "all",
+    "arch": "all",
+    "name": "{{manifest.app.name}}",
+    "logo": "/logo.png",
+    "keywords": ["preview", "pane", "media"],
+    "devTools": false,
+    "fallbackLanguage": "en",
+    "languages": ["en"],
+    "main": {
+        "serviceMode": true,
+        "keepAlive": true,
+        "childwindow": true,
+        "url": "index.html",
+        "width": 420,
+        "height": 720,
+        "minWidth": 240,
+        "frame": false,
+        "resizable": true,
+        "fullscreenable": true,
+        "maximizable": true,
+        "backgroundColor": "#1a1a1a"
+    }
+}

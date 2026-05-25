@@ -1,0 +1,13 @@
+{
+    "manifest": {
+        "app": {
+            "name": "Preview"
+        }
+    },
+    "preview": {
+        "empty": "Select a file to preview",
+        "multiSelect": "{{count}} items selected",
+        "noLivePreview": "No live preview for this format",
+        "hide": "Hide pane"
+    }
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preview</title>
+    <link rel="stylesheet" href="css/preview.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header__drag header__drag--start" title="Drag to move">
+            <span class="header__title">Preview</span>
+        </div>
+        <div class="header__nav">
+            <button type="button" class="header__btn nav-btn" id="btn-prev" title="Previous file (←)" aria-label="Previous file" disabled>‹</button>
+            <span class="header__counter" id="nav-counter" hidden></span>
+            <button type="button" class="header__btn nav-btn" id="btn-next" title="Next file (→)" aria-label="Next file" disabled>›</button>
+        </div>
+        <span class="header__loading" id="header-loading" hidden aria-live="polite">Loading...</span>
+        <div class="header__drag header__drag--end" title="Drag to move" aria-hidden="true"></div>
+        <div class="header__actions">
+            <span class="header__slideshow-countdown" id="header-slideshow-countdown" hidden aria-live="polite">0</span>
+            <button type="button" class="header__btn" id="btn-slideshow" title="Slideshow" aria-label="Slideshow" aria-pressed="false">▶</button>
+            <button type="button" class="header__btn" id="btn-fullscreen" title="Fullscreen (F11)" aria-label="Fullscreen">⛶</button>
+            <button type="button" class="header__btn" id="btn-settings" title="Settings" aria-label="Settings">⚙</button>
+            <button type="button" class="header__btn" id="btn-pin" title="Always on top" aria-label="Always on top">📌</button>
+            <button type="button" class="header__btn header__hide" id="btn-hide" title="Hide pane" aria-label="Hide pane">×</button>
+        </div>
+    </header>
+
+    <aside class="settings-panel" id="settings-panel" hidden>
+        <h2 class="settings-panel__title">Settings</h2>
+        <label class="settings-panel__row">
+            <input type="checkbox" id="setting-autoplay">
+            <span>Autoplay videos</span>
+        </label>
+        <label class="settings-panel__row" id="setting-automute-row">
+            <input type="checkbox" id="setting-automute">
+            <span>Auto-mute videos</span>
+        </label>
+        <label class="settings-panel__row">
+            <input type="checkbox" id="setting-loop">
+            <span>Loop videos</span>
+        </label>
+        <label class="settings-panel__row">
+            <input type="checkbox" id="setting-slideshow">
+            <span>Slideshow</span>
+        </label>
+        <label class="settings-panel__row settings-panel__row--slider" id="setting-slideshow-interval-row">
+            <span>Slideshow interval</span>
+            <input type="range" id="setting-slideshow-interval" min="2" max="60" step="1" value="5">
+            <span class="settings-panel__value" id="setting-slideshow-interval-value">5 sec</span>
+        </label>
+        <label class="settings-panel__row" id="setting-slideshow-fullvideo-row">
+            <input type="checkbox" id="setting-slideshow-fullvideo" checked>
+            <span>Play full video during slideshow</span>
+        </label>
+        <label class="settings-panel__row settings-panel__row--slider">
+            <span>Preload neighbors</span>
+            <input type="range" id="setting-preload" min="0" max="5" step="1" value="1">
+            <span class="settings-panel__value" id="setting-preload-value">1 each side</span>
+        </label>
+        <label class="settings-panel__row settings-panel__row--select">
+            <span>Media fit</span>
+            <select id="setting-media-fit">
+                <option value="fit-window">Fit to window</option>
+                <option value="fit-width">Fit to width</option>
+                <option value="fit-height">Fit to height</option>
+                <option value="actual-size">Actual size</option>
+                <option value="fill">Fill window</option>
+            </select>
+        </label>
+        <p class="settings-panel__hint">Scroll to zoom · drag to pan · double-click to reset · F11 fullscreen</p>
+    </aside>
+
+    <main class="preview-area" id="preview-area">
+        <div class="preview-loader-host" id="preview-loader" hidden aria-hidden="true"></div>
+        <div class="fullscreen-bar" id="fullscreen-bar" hidden>
+            <div class="fullscreen-bar__drag" title="Drag to move"></div>
+            <button type="button" class="fullscreen-bar__btn" id="btn-exit-fullscreen" title="Exit fullscreen (Esc)" aria-label="Exit fullscreen">✕</button>
+            <button type="button" class="fullscreen-bar__btn nav-btn" id="btn-fs-prev" title="Previous file (←)" aria-label="Previous file" disabled>‹</button>
+            <span class="fullscreen-bar__counter" id="fs-nav-counter" hidden></span>
+            <button type="button" class="fullscreen-bar__btn nav-btn" id="btn-fs-next" title="Next file (→)" aria-label="Next file" disabled>›</button>
+            <p class="fullscreen-bar__title" id="fs-meta-name"></p>
+        </div>
+        <div class="media-viewport" id="media-viewport">
+            <div class="media-stage" id="media-stage"></div>
+        </div>
+        <p class="preview-area__message" id="preview-message">Select a file to preview</p>
+    </main>
+
+    <footer class="metadata" id="metadata" hidden>
+        <div class="metadata__main">
+            <p class="metadata__name" id="meta-name"></p>
+            <p class="metadata__details" id="meta-details"></p>
+        </div>
+        <div class="metadata__tags" id="meta-tags" hidden></div>
+    </footer>
+
+    <script src="lib/anime.min.js"></script>
+    <script src="lib/sphere-loader.js"></script>
+    <script src="lib/viewer.js"></script>
+    <script src="js/preview.js"></script>
+</body>
+</html>
