@@ -10,7 +10,7 @@ Open **Plugin → Preview**, select a file in your library, and the pane updates
 - **Scroll** — zoom · **Drag** — pan · **Double-click** — reset view
 - **F11** — fullscreen · **Esc** — exit fullscreen or stop slideshow
 - **▶** — slideshow (countdown beside the button)
-- **⚙** — settings (fit, autoplay, loop, slideshow interval, preload)
+- **⚙** — settings (open on startup, fit, autoplay, loop, slideshow interval, preload)
 - **×** — hide the pane (open the plugin again to show it)
 
 ## Settings highlights

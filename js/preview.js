@@ -14,6 +14,7 @@
         slideshowFullVideo: true,
         mediaFit: 'fit-window',
         alwaysOnTop: false,
+        openOnStartup: false,
         preloadNeighbors: 1
     };
 
@@ -34,7 +35,7 @@
     let settings = loadSettings();
     let lastSelectionKey = null;
     let pollTimer = null;
-    let paneVisible = true;
+    let paneVisible = false;
     let navigatingInternally = false;
 
     let browseList = [];
@@ -101,6 +102,7 @@
     const settingSlideshowIntervalRow = document.getElementById('setting-slideshow-interval-row');
     const settingSlideshowFullVideo = document.getElementById('setting-slideshow-fullvideo');
     const settingSlideshowFullVideoRow = document.getElementById('setting-slideshow-fullvideo-row');
+    const settingOpenOnStartup = document.getElementById('setting-open-on-startup');
     const settingMediaFit = document.getElementById('setting-media-fit');
     const settingPreload = document.getElementById('setting-preload');
     const settingPreloadValue = document.getElementById('setting-preload-value');
@@ -119,6 +121,7 @@
                 parsed.slideshowEnabled = !!parsed.slideshowEnabled;
                 parsed.slideshowFullVideo = parsed.slideshowFullVideo !== false;
                 parsed.alwaysOnTop = !!parsed.alwaysOnTop;
+                parsed.openOnStartup = !!parsed.openOnStartup;
                 return parsed;
             }
         } catch (_) { /* ignore */ }
@@ -480,6 +483,7 @@
         settingSlideshowInterval.value = settings.slideshowIntervalSec;
         settingSlideshowIntervalValue.textContent = formatSlideshowIntervalLabel(settings.slideshowIntervalSec);
         settingSlideshowFullVideo.checked = settings.slideshowFullVideo;
+        settingOpenOnStartup.checked = settings.openOnStartup;
         updateSlideshowUI();
         settingMediaFit.value = settings.mediaFit;
         settingPreload.value = settings.preloadNeighbors;
@@ -1801,6 +1805,11 @@
         applySettingsToUI();
     });
 
+    settingOpenOnStartup.addEventListener('change', () => {
+        settings.openOnStartup = settingOpenOnStartup.checked;
+        saveSettings();
+    });
+
     settingAutoplay.addEventListener('change', () => {
         settings.autoplayVideos = settingAutoplay.checked;
         if (!settings.autoplayVideos) {
@@ -1892,7 +1901,12 @@
                 applyTheme(eagle.app.theme);
                 applySettingsToUI();
                 showMessage('Select a file to preview');
-                await showPane();
+                if (settings.openOnStartup) {
+                    await showPane();
+                } else if (eagle.window?.hide) {
+                    paneVisible = false;
+                    await eagle.window.hide();
+                }
             } catch (err) {
                 if (eagle.log) eagle.log.error(`Plugin init failed: ${err.message || err}`);
             }
